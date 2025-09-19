@@ -1,6 +1,7 @@
 package bai7.entity;
 
 import java.io.Serializable;
+import java.util.List;
 
 import jakarta.persistence.*;
 import lombok.*;
@@ -24,4 +25,7 @@ public class Category implements Serializable {
     
     @Column(columnDefinition = "NVARCHAR(MAX)")
     private String images;
+    
+    @OneToMany(mappedBy = "category", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<Video> videos;
 }

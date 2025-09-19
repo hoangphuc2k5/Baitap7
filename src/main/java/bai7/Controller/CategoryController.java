@@ -68,8 +68,25 @@ public class CategoryController {
     @GetMapping("/delete/{id}")
     public String delete(@PathVariable("id") Integer id,
                          RedirectAttributes redirect) {
-        categoryService.deleteById(id);
-        redirect.addFlashAttribute("message", "Category deleted successfully!");
+        try {
+            // Lấy category trước khi xóa để đếm số video
+            Category category = categoryService.findByIdWithVideos(id).orElse(null);
+            int videoCount = 0;
+            if (category != null && category.getVideos() != null) {
+                videoCount = category.getVideos().size();
+            }
+            
+            categoryService.deleteById(id);
+            
+            if (videoCount > 0) {
+                redirect.addFlashAttribute("message", 
+                    "Category and " + videoCount + " related video(s) deleted successfully!");
+            } else {
+                redirect.addFlashAttribute("message", "Category deleted successfully!");
+            }
+        } catch (Exception e) {
+            redirect.addFlashAttribute("error", "Error deleting category: " + e.getMessage());
+        }
         return "redirect:/admin/categories";
     }
 

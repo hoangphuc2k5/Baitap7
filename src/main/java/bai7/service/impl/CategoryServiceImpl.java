@@ -30,6 +30,11 @@ public class CategoryServiceImpl implements CategoryService {
     }
 
     @Override
+    public Optional<Category> findByIdWithVideos(Integer id) {
+        return categoryRepository.findById(id);
+    }
+
+    @Override
     public Category save(Category category) {
         return categoryRepository.save(category);
     }

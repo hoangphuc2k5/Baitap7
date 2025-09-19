@@ -30,10 +30,16 @@
 
         <!-- Body -->
         <div class="card-body">
-            <!-- Message -->
+            <!-- Success Message -->
             <div th:if="${message != null}" class="alert alert-success" role="alert">
                 <i class="fas fa-check-circle me-2"></i>
                 <span th:text="${message}"></span>
+            </div>
+            
+            <!-- Error Message -->
+            <div th:if="${error != null}" class="alert alert-danger" role="alert">
+                <i class="fas fa-exclamation-triangle me-2"></i>
+                <span th:text="${error}"></span>
             </div>
 
             <!-- Search Form -->
